@@ -161,12 +161,18 @@ todo ──► in_progress ──► done
 - `concurrency` 按分支取消旧运行，省 Actions 分钟数；
 - 建议把 `quality-gate` 设为分支保护的 required check，这样“绿灯”才有约束力。
 
-### 红灯演示
+### 红灯演示（已实际运行）
 
-仓库里保留了 `demo/red-build` 分支：在 `domain.py` 中注入一个真实缺陷（允许 `todo → done` 的非法跳转），CI 立刻变红，且失败信息直接指向被破坏的规则。合并前删除该分支即可。
+- **绿灯（main）**：[run 48493445273](https://github.com/Myq-ruanjianceshi/taskflow-api/actions/runs/48493445273)
+  lint / typecheck / 3 个版本的测试 / Docker 冒烟 / quality-gate 共 7 个 job 全部 success。
+- **红灯（`demo/red-build`）**：[run 48493820050](https://github.com/Myq-ruanjianceshi/taskflow-api/actions/runs/48493820050)
+  在 `domain.py` 中把 `todo → done` 加入允许的跳转后：
+  - `test_forbidden_transitions_raise[todo-done]`（单元）失败；
+  - `test_forbidden_transition_returns_409`（集成）失败；
+  - `test_transition_table_is_total`（属性）失败；
+  - 三个 Python 版本的 test job 全红，Docker 冒烟被跳过，`quality-gate` 正确失败。
 
-- 绿灯（main）：`https://github.com/Myq-ruanjianceshi/taskflow-api/actions`
-- 红灯（demo/red-build）：提交后补充运行链接
+这个演示说明门禁不是装饰：规则被破坏时，红灯会精确指向被破坏的断言，而不是只报一句“测试失败”。
 
 ---
 
