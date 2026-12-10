@@ -33,7 +33,7 @@ class Status(StrEnum):
 #: The task workflow. Anything not listed here is rejected with a 409.
 ALLOWED_TRANSITIONS: Final[Mapping[Status, frozenset[Status]]] = MappingProxyType(
     {
-        Status.TODO: frozenset({Status.IN_PROGRESS}),
+        Status.TODO: frozenset({Status.IN_PROGRESS, Status.DONE}),
         Status.IN_PROGRESS: frozenset({Status.DONE, Status.TODO}),
         Status.DONE: frozenset({Status.IN_PROGRESS}),
     }
