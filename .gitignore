@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+reports/
+html/
+.mutmut-cache
+mutants/
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Local scratch
+.tmp/
+.pytmp/
